@@ -1,0 +1,34 @@
+server.js
+const express = require("express");
+const cors = require("cors");
+const connectDB = require("./LoginPage/config/db");
+const authRoutes = require("./LoginPage/routes/authRoutes");
+
+const app = express();
+
+// Connect Database
+connectDB();
+
+// Middleware
+app.use(
+  cors({
+    origin: true,           // Allow all for now (good for testing from mobile)
+    credentials: true,
+  })
+);
+
+app.use(express.json());
+
+// Home Route
+app.get("/", (req, res) => {
+  res.send("Server is running successfully");
+});
+
+// API Routes
+app.use("/api/auth", authRoutes);
+
+// Start Server
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
